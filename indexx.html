@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitHub开源项目素材搜集器</title>
+    <style>
+        /* === 基础样式 === */
+        :root {
+            --primary-color: #6e44ff;
+            --secondary-color: #b892ff;
+            --dark-bg: #121212;
+            --darker-bg: #0a0a0a;
+            --card-bg: #1e1e1e;
+            --text-color: #e0e0e0;
+            --text-muted: #aaaaaa;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--dark-bg);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* === 头部样式 === */
+        header {
+            background-color: var(--darker-bg);
+            padding: 20px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo h1 {
+            font-size: 1.8rem;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 700;
+        }
+        
+        .logo-icon {
+            color: var(--primary-color);
+            font-size: 1.8rem;
+        }
+        
+        /* === 搜索区域样式 === */
+        .search-section {
+            padding: 40px 0;
+            text-align: center;
+            background: linear-gradient(135deg, var(--darker-bg) 0%, var(--dark-bg) 100%);
+        }
+        
+        .search-section h2 {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        
+        .search-section p {
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+        
+        .search-form {
+            display: flex;
+            max-width: 600px;
+            margin: 0 auto;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            border-radius: 50px;
+            overflow: hidden;
+        }
+        
+        .search-input {
+            flex: 1;
+            padding: 15px 20px;
+            border: none;
+            background-color: var(--card-bg);
+            color: var(--text-color);
+            font-size: 1rem;
+            outline: none;
+        }
+        
+        .search-button {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+        
+        .search-button:hover {
+            background-color: var(--secondary-color);
+        }
+        
+        .filter-options {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            background-color: var(--card-bg);
+            color: var(--text-color);
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .filter-btn.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        /* === 结果区域样式 === */
+        .results-section {
+            padding: 40px 0;
+        }
+        
+        .results-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .results-count {
+            color: var(--text-muted);
+        }
+        
+        .sort-options select {
+            background-color: var(--card-bg);
+            color: var(--text-color);
+            border: 1px solid #333;
+            padding: 8px 15px;
+            border-radius: 5px;
+        }
+        
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        
+        .project-card {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+        
+        .project-header {
+            padding: 20px;
+            border-bottom: 1px solid #333;
+        }
+        
+        .project-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        
+        .project-title h3 {
+            font-size: 1.2rem;
+            color: var(--primary-color);
+        }
+        
+        .project-title a {
+            color: inherit;
+            text-decoration: none;
+        }
+        
+        .project-description {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .project-meta {
+            display: flex;
+            gap: 15px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+        
+        .project-meta span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .project-topics {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 15px 20px;
+        }
+        
+        .topic {
+            background-color: rgba(110, 68, 255, 0.2);
+            color: var(--secondary-color);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 40px;
+            font-size: 1.2rem;
+            color: var(--text-muted);
+        }
+        
+        .no-results {
+            text-align: center;
+            padding: 40px;
+            color: var(--text-muted);
+        }
+        
+        /* === 页脚样式 === */
+        footer {
+            background-color: var(--darker-bg);
+            padding: 30px 0;
+            text-align: center;
+            margin-top: 50px;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .footer-links {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--secondary-color);
+        }
+        
+        .copyright {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        
+        /* === 响应式设计 === */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .search-form {
+                flex-direction: column;
+                border-radius: 10px;
+            }
+            
+            .search-input, .search-button {
+                width: 100%;
+                border-radius: 0;
+            }
+            
+            .results-header {
+                flex-direction: column;
+                gap: 15px;
+                align-items: flex-start;
+            }
+            
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <!-- 修改提示：替换下面的网站名称 -->
+                    <div class="logo-icon">⚡</div>
+                    <h1>GitHub素材搜集器</h1>
+                </div>
+                <div class="header-actions">
+                    <!-- 修改提示：可以在这里添加其他导航链接 -->
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="search-section">
+        <div class="container">
+            <h2>探索GitHub开源项目</h2>
+            <p>搜索您感兴趣的开源项目，获取灵感、代码片段和设计素材</p>
+            
+            <form class="search-form" id="searchForm">
+                <input type="text" class="search-input" id="searchInput" placeholder="输入关键词，如：JavaScript、React、UI组件..." required>
+                <button type="submit" class="search-button">搜索</button>
+            </form>
+            
+            <div class="filter-options">
+                <!-- 修改提示：可以添加更多过滤选项 -->
+                <button class="filter-btn active" data-filter="all">全部</button>
+                <button class="filter-btn" data-filter="javascript">JavaScript</button>
+                <button class="filter-btn" data-filter="python">Python</button>
+                <button class="filter-btn" data-filter="react">React</button>
+                <button class="filter-btn" data-filter="vue">Vue</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="results-section">
+        <div class="container">
+            <div class="results-header">
+                <h2 id="resultsTitle">探索项目</h2>
+                <div class="results-count" id="resultsCount">显示 0 个项目</div>
+                <div class="sort-options">
+                    <select id="sortSelect">
+                        <option value="stars">按星标数排序</option>
+                        <option value="updated">按更新时间排序</option>
+                        <option value="forks">按复刻数排序</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="projects-grid" id="projectsGrid">
+                <!-- 项目卡片将在这里动态生成 -->
+                <div class="loading" id="loadingMessage">输入关键词搜索GitHub项目...</div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <!-- 修改提示：替换为您的信息 -->
+                <div class="logo">
+                    <div class="logo-icon">⚡</div>
+                    <h1>GitHub素材搜集器</h1>
+                </div>
+                <div class="footer-links">
+                    <a href="#">关于我们</a>
+                    <a href="#">使用条款</a>
+                    <a href="#">隐私政策</a>
+                    <a href="#">联系</a>
+                </div>
+                <div class="copyright">
+                    &copy; 2023 GitHub素材搜集器 | 由开发者社区驱动
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // === 网站配置 ===
+        // 修改提示：更新以下配置以自定义您的网站
+        
+        // 网站名称
+        const SITE_NAME = "GitHub素材搜集器";
+        
+        // GitHub API设置
+        // 注意：在生产环境中，您应该使用后端代理来保护您的GitHub令牌
+        const GITHUB_API_BASE = "https://api.github.com";
+        // 如果使用GitHub令牌，请在这里设置（不建议在前端直接使用）
+        // const GITHUB_TOKEN = "your_github_token_here";
+        
+        // 默认搜索关键词
+        const DEFAULT_SEARCH = "javascript";
+        
+        // 每页显示的项目数量
+        const PER_PAGE = 12;
+        
+        // === 应用逻辑 ===
+        
+        // DOM元素
+        const searchForm = document.getElementById('searchForm');
+        const searchInput = document.getElementById('searchInput');
+        const projectsGrid = document.getElementById('projectsGrid');
+        const resultsTitle = document.getElementById('resultsTitle');
+        const resultsCount = document.getElementById('resultsCount');
+        const loadingMessage = document.getElementById('loadingMessage');
+        const sortSelect = document.getElementById('sortSelect');
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        
+        // 当前搜索状态
+        let currentSearch = DEFAULT_SEARCH;
+        let currentSort = 'stars';
+        let currentFilter = 'all';
+        
+        // 初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            // 设置默认搜索
+            searchInput.value = DEFAULT_SEARCH;
+            searchGitHubProjects(DEFAULT_SEARCH);
+            
+            // 事件监听器
+            searchForm.addEventListener('submit', handleSearch);
+            sortSelect.addEventListener('change', handleSortChange);
+            
+            // 过滤器按钮事件
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // 更新活动按钮
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // 更新过滤器并重新搜索
+                    currentFilter = this.getAttribute('data-filter');
+                    searchGitHubProjects(currentSearch);
+                });
+            });
+        });
+        
+        // 处理搜索
+        function handleSearch(e) {
+            e.preventDefault();
+            const query = searchInput.value.trim();
+            if (query) {
+                currentSearch = query;
+                searchGitHubProjects(query);
+            }
+        }
+        
+        // 处理排序变化
+        function handleSortChange() {
+            currentSort = sortSelect.value;
+            searchGitHubProjects(currentSearch);
+        }
+        
+        // 搜索GitHub项目
+        function searchGitHubProjects(query) {
+            // 显示加载状态
+            loadingMessage.textContent = "正在搜索GitHub项目...";
+            loadingMessage.style.display = "block";
+            projectsGrid.innerHTML = '';
+            
+            // 构建API URL
+            let apiUrl = `${GITHUB_API_BASE}/search/repositories?q=${encodeURIComponent(query)}`;
+            apiUrl += `&sort=${currentSort}&order=desc&per_page=${PER_PAGE}`;
+            
+            // 如果设置了过滤器，添加到查询中
+            if (currentFilter !== 'all') {
+                apiUrl += `+language:${currentFilter}`;
+            }
+            
+            // 发送API请求
+            fetch(apiUrl, {
+                headers: {
+                    // 如果使用令牌，取消注释下一行
+                    // 'Authorization': `token ${GITHUB_TOKEN}`,
+                    'Accept': 'application/vnd.github.v3+json'
+                }
+            })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('GitHub API请求失败');
+                }
+                return response.json();
+            })
+            .then(data => {
+                displayProjects(data.items);
+                updateResultsInfo(data.total_count, query);
+            })
+            .catch(error => {
+                console.error('错误:', error);
+                projectsGrid.innerHTML = `
+                    <div class="no-results">
+                        <p>搜索时出错。请稍后重试。</p>
+                        <p>错误信息: ${error.message}</p>
+                    </div>
+                `;
+            });
+        }
+        
+        // 显示项目
+        function displayProjects(projects) {
+            loadingMessage.style.display = "none";
+            
+            if (!projects || projects.length === 0) {
+                projectsGrid.innerHTML = `
+                    <div class="no-results">
+                        <p>没有找到匹配的项目。尝试使用其他关键词。</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            // 生成项目卡片
+            const projectsHTML = projects.map(project => `
+                <div class="project-card">
+                    <div class="project-header">
+                        <div class="project-title">
+                            <h3><a href="${project.html_url}" target="_blank">${project.name}</a></h3>
+                        </div>
+                        <p class="project-description">${project.description || '暂无描述'}</p>
+                        <div class="project-meta">
+                            <span title="星标数">⭐ ${project.stargazers_count}</span>
+                            <span title="复刻数">🍴 ${project.forks_count}</span>
+                            <span title="问题数">🐛 ${project.open_issues_count}</span>
+                            <span title="更新于">🕒 ${formatDate(project.updated_at)}</span>
+                        </div>
+                    </div>
+                    <div class="project-topics">
+                        ${project.language ? `<span class="topic">${project.language}</span>` : ''}
+                        ${project.topics && project.topics.length > 0 ? 
+                            project.topics.slice(0, 3).map(topic => `<span class="topic">${topic}</span>`).join('') : 
+                            ''
+                        }
+                    </div>
+                </div>
+            `).join('');
+            
+            projectsGrid.innerHTML = projectsHTML;
+        }
+        
+        // 更新结果信息
+        function updateResultsInfo(totalCount, query) {
+            resultsTitle.textContent = `搜索结果: ${query}`;
+            resultsCount.textContent = `显示 ${Math.min(PER_PAGE, totalCount)} 个项目，共 ${totalCount} 个`;
+        }
+        
+        // 格式化日期
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            const now = new Date();
+            const diffTime = Math.abs(now - date);
+            const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+            
+            if (diffDays === 1) {
+                return "1天前";
+            } else if (diffDays < 30) {
+                return `${diffDays}天前`;
+            } else if (diffDays < 365) {
+                const months = Math.floor(diffDays / 30);
+                return `${months}个月前`;
+            } else {
+                const years = Math.floor(diffDays / 365);
+                return `${years}年前`;
+            }
+        }
+    </script>
+</body>
+</html>
